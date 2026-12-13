@@ -135,8 +135,8 @@ job-portal/
 
 ### 1. Clone the Repository
 ```bash
-git clone <your-github-repo-url>
-cd job-portal
+git clone https://github.com/ayushabes27/ayush-job-portal.git
+cd ayush-job-portal
 ```
 
 ### 2. Configure & Start Backend
@@ -187,4 +187,5 @@ npm start
 
 ## Author
 **Ayush** — University Full-Stack Web Development Project  
+Repository: [ayushabes27/ayush-job-portal](https://github.com/ayushabes27/ayush-job-portal)  
 License: MIT
