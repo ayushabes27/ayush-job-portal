@@ -120,7 +120,7 @@ export default function Jobs() {
         Object.fromEntries(Object.entries(activeFilters).filter(([, v]) => v))
       );
       const { data } = await axios.get(`/api/jobs?${params}`);
-      setJobs(data);
+      setJobs(Array.isArray(data) ? data : []);
     } catch {
       setJobs([]);
     } finally {

@@ -52,7 +52,8 @@ export default function EmployerDashboard() {
   useEffect(() => {
     axios
       .get('/api/jobs/employer/myjobs')
-      .then((r) => setJobs(r.data))
+      .then((r) => setJobs(Array.isArray(r.data) ? r.data : []))
+      .catch(() => setJobs([]))
       .finally(() => setLoading(false));
   }, []);
 
@@ -61,7 +62,7 @@ export default function EmployerDashboard() {
     setAppsLoading(true);
     try {
       const { data } = await axios.get(`/api/applications/job/${job._id}`);
-      setApplications(data);
+      setApplications(Array.isArray(data) ? data : []);
     } catch {
       message.error('Failed to load applicants');
     } finally {

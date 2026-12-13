@@ -40,7 +40,8 @@ export default function JobSeekerDashboard() {
   useEffect(() => {
     axios
       .get('/api/applications/my/applications')
-      .then((r) => setApplications(r.data))
+      .then((r) => setApplications(Array.isArray(r.data) ? r.data : []))
+      .catch(() => setApplications([]))
       .finally(() => setLoading(false));
   }, []);
 

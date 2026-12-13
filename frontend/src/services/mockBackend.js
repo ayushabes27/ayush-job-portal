@@ -451,12 +451,28 @@ function buildAxiosResponse(config, mockResult) {
 }
 
 export function setupMockFallback() {
+  const isStaticHosting =
+    typeof window !== 'undefined' &&
+    !process.env.REACT_APP_API_URL &&
+    window.location.hostname !== 'localhost' &&
+    window.location.hostname !== '127.0.0.1';
+
+  axios.interceptors.request.use((config) => {
+    const url = config?.url || '';
+    if (isStaticHosting && url.startsWith('/api/')) {
+      config.adapter = async (cfg) => buildAxiosResponse(cfg, handleMockRequest(cfg));
+    }
+    return config;
+  });
+
   axios.interceptors.response.use(
     (response) => {
       const url = response.config?.url || '';
       const isApi = url.startsWith('/api/');
+      const contentType = response.headers?.['content-type'] || '';
       const isHtmlFallback =
-        typeof response.data === 'string' && response.data.toLowerCase().includes('<!doctype html');
+        contentType.includes('text/html') ||
+        (typeof response.data === 'string' && response.data.toLowerCase().includes('<!doctype html'));
       if (isApi && isHtmlFallback) {
         return buildAxiosResponse(response.config, handleMockRequest(response.config));
       }
