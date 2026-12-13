@@ -275,6 +275,12 @@ function handleMockRequest(config) {
       return { status: 400, data: { message: 'Google account email is required' } };
     }
     let user = db.users.find((u) => u.email.toLowerCase() === email);
+    if (!user && email === 'ayush.seeker@gmail.com') {
+      user = db.users.find((u) => u._id === 'user_ayush_seeker');
+    }
+    if (!user && email === 'ayush.employer@gmail.com') {
+      user = db.users.find((u) => u._id === 'user_ayush_employer');
+    }
     if (!user) {
       const role = body.role === 'employer' ? 'employer' : 'jobseeker';
       user = {
