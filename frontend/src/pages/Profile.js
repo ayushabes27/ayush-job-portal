@@ -21,7 +21,7 @@ import { useAuth } from '../context/AuthContext';
 const { Title, Text } = Typography;
 
 export default function Profile() {
-  const { user } = useAuth();
+  const { user, updateUser } = useAuth();
   const { message } = AntdApp.useApp();
   const [loading, setLoading] = useState(false);
 
@@ -35,7 +35,8 @@ export default function Profile() {
           .map((s) => s.trim())
           .filter(Boolean),
       };
-      await axios.put('/api/users/profile', payload);
+      const { data } = await axios.put('/api/users/profile', payload);
+      updateUser(data);
       message.success('Profile updated!');
     } catch {
       message.error('Failed to update profile');

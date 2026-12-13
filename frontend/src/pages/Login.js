@@ -9,6 +9,7 @@ import {
   Form,
   Input,
   Row,
+  Space,
   Typography,
 } from 'antd';
 import { LockOutlined, LoginOutlined, MailOutlined } from '@ant-design/icons';
@@ -17,6 +18,7 @@ import { useAuth } from '../context/AuthContext';
 const { Title, Text } = Typography;
 
 export default function Login() {
+  const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -35,6 +37,10 @@ export default function Login() {
     }
   };
 
+  const fillDemo = (email) => {
+    form.setFieldsValue({ email, password: 'demo123' });
+  };
+
   return (
     <Row justify="center" align="middle" style={{ minHeight: 'calc(100vh - 140px)', padding: '32px 16px' }}>
       <Col xs={24} sm={18} md={12} lg={9} xl={7}>
@@ -46,7 +52,7 @@ export default function Login() {
             <Text type="secondary">Sign in to your JobPortal account</Text>
           </div>
 
-          <Form layout="vertical" onFinish={handleSubmit} size="large">
+          <Form form={form} layout="vertical" onFinish={handleSubmit} size="large">
             <Form.Item
               name="email"
               label="Email Address"
@@ -82,12 +88,20 @@ export default function Login() {
           <Alert
             type="info"
             showIcon
-            message="Sample Demo Accounts"
+            message="Sample Demo Accounts (Ayush)"
             description={
-              <div style={{ fontSize: 13 }}>
+              <Space direction="vertical" size={8} style={{ width: '100%', fontSize: 13 }}>
                 <div><strong>Job Seeker:</strong> ayush.seeker@demo.com / demo123</div>
                 <div><strong>Employer:</strong> ayush.employer@demo.com / demo123</div>
-              </div>
+                <Space wrap size={8} style={{ marginTop: 4 }}>
+                  <Button size="small" onClick={() => fillDemo('ayush.seeker@demo.com')}>
+                    Fill Job Seeker
+                  </Button>
+                  <Button size="small" onClick={() => fillDemo('ayush.employer@demo.com')}>
+                    Fill Employer
+                  </Button>
+                </Space>
+              </Space>
             }
           />
         </Card>
