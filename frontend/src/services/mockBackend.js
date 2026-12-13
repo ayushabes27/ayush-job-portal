@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { handleSupabaseRequest } from './supabaseService';
 
 const STORAGE_KEY = 'ayush_job_portal_demo_db_v1';
 
@@ -480,17 +481,23 @@ function buildAxiosResponse(config, mockResult) {
   };
 }
 
+async function resolveApiFallback(config) {
+  let sbResult;
+  try {
+    sbResult = await handleSupabaseRequest(config);
+  } catch {
+    return buildAxiosResponse(config, handleMockRequest(config));
+  }
+  return buildAxiosResponse(config, sbResult);
+}
+
 export function setupMockFallback() {
-  const isStaticHosting =
-    typeof window !== 'undefined' &&
-    !process.env.REACT_APP_API_URL &&
-    window.location.hostname !== 'localhost' &&
-    window.location.hostname !== '127.0.0.1';
+  const useManagedApi = !process.env.REACT_APP_API_URL;
 
   axios.interceptors.request.use((config) => {
     const url = config?.url || '';
-    if (isStaticHosting && url.startsWith('/api/')) {
-      config.adapter = async (cfg) => buildAxiosResponse(cfg, handleMockRequest(cfg));
+    if (useManagedApi && url.startsWith('/api/')) {
+      config.adapter = async (cfg) => resolveApiFallback(cfg);
     }
     return config;
   });
@@ -504,7 +511,7 @@ export function setupMockFallback() {
         contentType.includes('text/html') ||
         (typeof response.data === 'string' && response.data.toLowerCase().includes('<!doctype html'));
       if (isApi && isHtmlFallback) {
-        return buildAxiosResponse(response.config, handleMockRequest(response.config));
+        return resolveApiFallback(response.config);
       }
       return response;
     },
@@ -514,7 +521,7 @@ export function setupMockFallback() {
       const isApi = url.startsWith('/api/');
       const status = error.response?.status;
       if (isApi && (!error.response || status === 404 || status >= 500)) {
-        return Promise.resolve(buildAxiosResponse(config, handleMockRequest(config)));
+        return resolveApiFallback(config);
       }
       return Promise.reject(error);
     }

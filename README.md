@@ -42,7 +42,7 @@ JobPortal bridges the gap between **Job Seekers** and **Employers** through role
 | **UI Component Library** | Ant Design (`antd`) & `@ant-design/icons` |
 | **HTTP Client** | Axios |
 | **Backend Runtime** | Node.js, Express.js |
-| **Database** | MongoDB / MongoDB Atlas (Mongoose ODM) |
+| **Database** | Supabase PostgreSQL (`portal_users`, `jobs`, `applications`) & MongoDB Atlas (Mongoose) |
 | **Authentication** | JSON Web Tokens (JWT) & `bcryptjs` |
 
 ---
