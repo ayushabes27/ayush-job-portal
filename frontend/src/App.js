@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { GoogleOAuthProvider } from '@react-oauth/google';
 import { App as AntdApp, ConfigProvider, Layout, Typography } from 'antd';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Navbar from './components/common/Navbar';
@@ -87,7 +88,8 @@ function AppRoutes() {
 }
 
 export default function App() {
-  return (
+  const googleClientId = process.env.REACT_APP_GOOGLE_CLIENT_ID;
+  const appTree = (
     <ConfigProvider
       theme={{
         token: {
@@ -103,5 +105,11 @@ export default function App() {
         </AuthProvider>
       </AntdApp>
     </ConfigProvider>
+  );
+
+  return googleClientId ? (
+    <GoogleOAuthProvider clientId={googleClientId}>{appTree}</GoogleOAuthProvider>
+  ) : (
+    appTree
   );
 }

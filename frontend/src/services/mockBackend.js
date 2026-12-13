@@ -269,6 +269,30 @@ function handleMockRequest(config) {
     return { status: 201, data: sanitizeUser(newUser) };
   }
 
+  if (method === 'post' && pathname === '/api/auth/google') {
+    const email = (body.email || '').toLowerCase();
+    if (!email) {
+      return { status: 400, data: { message: 'Google account email is required' } };
+    }
+    let user = db.users.find((u) => u.email.toLowerCase() === email);
+    if (!user) {
+      const role = body.role === 'employer' ? 'employer' : 'jobseeker';
+      user = {
+        _id: `user_google_${Date.now()}`,
+        name: body.name || 'Ayush',
+        email,
+        googleId: body.googleId || `google_${Date.now()}`,
+        avatar: body.avatar || '',
+        role,
+        companyName: role === 'employer' ? (body.companyName || `${body.name || 'Ayush'} Tech Solutions`) : '',
+        skills: role === 'jobseeker' ? ['React', 'Node.js', 'Ant Design'] : [],
+      };
+      db.users.push(user);
+      saveDB(db);
+    }
+    return { status: 200, data: sanitizeUser(user) };
+  }
+
   if (method === 'get' && pathname === '/api/auth/me') {
     const current = getCurrentUser(db);
     if (!current) return { status: 401, data: { message: 'Not authorized' } };

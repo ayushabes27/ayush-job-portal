@@ -29,7 +29,7 @@ JobPortal bridges the gap between **Job Seekers** and **Employers** through role
 - **Company Profile:** Manage company name, website, and description.
 
 ### Security & Architecture
-- **JWT Authentication:** Stateless token-based authentication with `bcryptjs` password hashing.
+- **JWT & Google OAuth 2.0 Authentication:** Stateless JWT authentication with `bcryptjs` password hashing, plus **Google Sign-In / Sign-Up** for both **Job Seekers** and **Employers** (`@react-oauth/google` + `/api/auth/google` + interactive demo Google account picker when `REACT_APP_GOOGLE_CLIENT_ID` is not set).
 - **Role-Based Access Control (RBAC):** Protected frontend routes and backend middleware separating `jobseeker` and `employer` capabilities.
 
 ---
@@ -99,6 +99,7 @@ job-portal/
 |--------|----------|-------------|
 | `POST` | `/api/auth/register` | Register a new Job Seeker or Employer |
 | `POST` | `/api/auth/login` | Authenticate user and return JWT |
+| `POST` | `/api/auth/google` | Sign in or register via Google OAuth (Job Seeker / Employer) |
 | `GET` | `/api/auth/me` | Fetch currently authenticated user |
 
 ### Jobs (`/api/jobs`)
@@ -161,6 +162,7 @@ cd ../frontend
 npm install
 npm start
 ```
+*(Optional)* To enable live Google OAuth 2.0 popup in production or local dev, add `REACT_APP_GOOGLE_CLIENT_ID=your_google_oauth_client_id` to `frontend/.env` (or Vercel Environment Variables). Without it, the app automatically provides an interactive Google Account Picker for demo/presentation use.
 
 ### 4. Access the Application
 - **Frontend:** `http://localhost:3000`

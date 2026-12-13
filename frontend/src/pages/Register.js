@@ -5,6 +5,7 @@ import {
   Button,
   Card,
   Col,
+  Divider,
   Form,
   Input,
   Row,
@@ -19,6 +20,7 @@ import {
   UserOutlined,
 } from '@ant-design/icons';
 import { useAuth } from '../context/AuthContext';
+import GoogleAuthButton from '../components/common/GoogleAuthButton';
 
 const { Title, Text } = Typography;
 
@@ -106,12 +108,23 @@ export default function Register() {
               <Input.Password prefix={<LockOutlined />} placeholder="Min 6 characters" />
             </Form.Item>
 
-            <Form.Item style={{ marginBottom: 16 }}>
+            <Form.Item style={{ marginBottom: 12 }}>
               <Button type="primary" htmlType="submit" loading={loading} block icon={<UserAddOutlined />}>
                 Create Account
               </Button>
             </Form.Item>
           </Form>
+
+          <Divider plain style={{ margin: '12px 0' }}>
+            or
+          </Divider>
+
+          <div style={{ marginBottom: 16 }}>
+            <GoogleAuthButton
+              role={role}
+              label={`Sign up with Google as ${role === 'employer' ? 'Employer' : 'Job Seeker'}`}
+            />
+          </div>
 
           <div style={{ textAlign: 'center' }}>
             <Text type="secondary">

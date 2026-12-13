@@ -6,19 +6,23 @@ import {
   Button,
   Card,
   Col,
+  Divider,
   Form,
   Input,
   Row,
+  Segmented,
   Space,
   Typography,
 } from 'antd';
-import { LockOutlined, LoginOutlined, MailOutlined } from '@ant-design/icons';
+import { BankOutlined, LockOutlined, LoginOutlined, MailOutlined, UserOutlined } from '@ant-design/icons';
 import { useAuth } from '../context/AuthContext';
+import GoogleAuthButton from '../components/common/GoogleAuthButton';
 
 const { Title, Text } = Typography;
 
 export default function Login() {
   const [form] = Form.useForm();
+  const [role, setRole] = useState('jobseeker');
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -72,12 +76,32 @@ export default function Login() {
               <Input.Password prefix={<LockOutlined />} placeholder="••••••••" />
             </Form.Item>
 
-            <Form.Item style={{ marginBottom: 16 }}>
+            <Form.Item style={{ marginBottom: 12 }}>
               <Button type="primary" htmlType="submit" loading={loading} block icon={<LoginOutlined />}>
                 Sign In
               </Button>
             </Form.Item>
           </Form>
+
+          <Divider plain style={{ margin: '12px 0' }}>
+            or continue with Google
+          </Divider>
+
+          <Space direction="vertical" size={10} style={{ width: '100%', marginBottom: 16 }}>
+            <Segmented
+              block
+              value={role}
+              onChange={setRole}
+              options={[
+                { label: 'Job Seeker', value: 'jobseeker', icon: <UserOutlined /> },
+                { label: 'Employer', value: 'employer', icon: <BankOutlined /> },
+              ]}
+            />
+            <GoogleAuthButton
+              role={role}
+              label={`Sign in with Google (${role === 'employer' ? 'Employer' : 'Job Seeker'})`}
+            />
+          </Space>
 
           <div style={{ textAlign: 'center', marginBottom: 20 }}>
             <Text type="secondary">

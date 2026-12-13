@@ -16,9 +16,16 @@ const userSchema = new mongoose.Schema({
   },
   password: {
     type: String,
-    required: [true, 'Password is required'],
+    required: function () {
+      return !this.googleId;
+    },
     minlength: 6
   },
+  googleId: {
+    type: String,
+    sparse: true
+  },
+  avatar: String,
   role: {
     type: String,
     enum: ['jobseeker', 'employer'],
@@ -48,6 +55,7 @@ userSchema.pre('save', async function (next) {
 
 // Compare password method
 userSchema.methods.comparePassword = async function (candidatePassword) {
+  if (!this.password) return false;
   return await bcrypt.compare(candidatePassword, this.password);
 };
 
