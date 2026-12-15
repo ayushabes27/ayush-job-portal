@@ -2,7 +2,6 @@
 
 A full-stack recruitment and career management web application built with the **MERN Stack** (**MongoDB, Express.js, React.js, Node.js**) and a modern, responsive enterprise UI powered exclusively by **Ant Design (`antd`)**.
 
-> **University Project Presentation**  
 > **Submitted by:** Ayush  
 > **Tech Stack:** MongoDB · Express.js · React.js · Node.js · Ant Design
 
