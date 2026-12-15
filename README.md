@@ -189,4 +189,5 @@ npm start
 ## Author
 **Ayush** — University Full-Stack Web Development Project  
 Repository: [ayushabes27/ayush-job-portal](https://github.com/ayushabes27/ayush-job-portal)  
-License: MIT
+
+
